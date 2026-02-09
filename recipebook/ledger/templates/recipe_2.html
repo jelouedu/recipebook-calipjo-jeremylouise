@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>Recipe Book</h1>
+<ul>
+    <h2>{{ recipes.name }}</h2>
+    {% for ingredient in recipes.ingredients %}
+        <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
+    {% endfor %}
+    <a href="/ledger/recipe/list">Return</a>
+    
+</ul>
+{% endblock %}
