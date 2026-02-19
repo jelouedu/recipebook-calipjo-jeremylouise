@@ -25,12 +25,12 @@ class RecipeIngredient(models.Model):
     ingredient = models.ForeignKey(
         Ingredient,
         on_delete=models.CASCADE,
-        related_name='tasks'
+        related_name='recipe'
         )
     recipe = models.ForeignKey(
         Recipe,
         on_delete=models.CASCADE,
-        related_name='tasks'
+        related_name='ingredients'
         )
 
     def __str__(self):
