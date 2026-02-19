@@ -3,7 +3,6 @@
 {% block body %}
 <h1>Recipe Book</h1>
 <ul>
-
     {% for recipe in recipes %}
         <h2>{{ recipe.name }}</h2>
         
@@ -11,7 +10,7 @@
         <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
         {% endfor %}
 
-        <a href ="/ledger{{recipe.link}}">View this recipe only</a>
+        <a href ="{{ recipe.link }}">View this recipe only</a>
     {% endfor %}
 </ul>
 {% endblock %}`

@@ -66,9 +66,6 @@ recipes = {
         ]
     }
 
-def index(request):
-    return HttpResponse('Recipe Book')
-
 def recipe_list(request):
     ctx = recipes
     return render(request, "recipe_list.html", ctx)
@@ -77,10 +74,10 @@ def recipe_1(request):
     ctx = { 
         "recipes": recipes["recipes"][0]
     }
-    return render(request, "recipe_1.html", ctx)
+    return render(request, "recipe.html", ctx)
 
 def recipe_2(request):
     ctx = { 
         "recipes": recipes["recipes"][1]
     }
-    return render(request, "recipe_2.html", ctx)
+    return render(request, "recipe.html", ctx)
