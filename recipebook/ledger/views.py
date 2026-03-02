@@ -13,6 +13,6 @@ class RecipeDetailView(LoginRequiredMixin, DetailView):
     model = Recipe
     context_object_name = "recipe"
     template_name = 'recipe_detail.html'
-    redirect_field_name = '/accounts/login'
+    redirect_field_name = 'accounts/login'
 
 

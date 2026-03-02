@@ -19,8 +19,10 @@ class ProfileInline(admin.StackedInline):
     can_delete = False
 
 
-class UserAdmin(admin.BaseUserAdmin):
-    inlines = [ProfileInline]
+class UserAdmin(BaseUserAdmin):
+    inlines = [
+        ProfileInline,
+    ]
 
 
 admin.site.unregister(User)
