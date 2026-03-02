@@ -4,13 +4,8 @@
 <h1>Recipe Book</h1>
 <ul>
     {% for recipe in recipes %}
-        <h2>{{ recipe.name }}</h2>
-        
-        {% for ingredient in recipe.ingredients %}
-        <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
-        {% endfor %}
-
-        <a href ="{{ recipe.link }}">View this recipe only</a>
+        <h2>{{ recipe.name }}</h2>   
+        <a href ="{{ recipe.get_absolute_url }}">View Details</a>
     {% endfor %}
 </ul>
 {% endblock %}`

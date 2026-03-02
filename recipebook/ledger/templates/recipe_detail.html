@@ -5,7 +5,7 @@
 <ul>
     <h2>{{ recipe.name }}</h2>
     <h3>by {{ recipe.author }}</h3>
-    {% for ingredient in recipe.ingredients %}
+    {% for ingredient in recipe.ingredients.all %}
         <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
     {% endfor %}
     <a href = "/recipes/list">Return</a>

@@ -1,20 +1,23 @@
 <html lang="en">
     <head>
         <title>{% block title %}Recipe Book{% endblock %}</title>
+        <style></style>
+        {% block style %}{% endblock %}
     </head>
     <body>
         <h1>
-            <a href="{% url 'ledger:recipe-list' %}">Recipe Book</a>
+            <a href="{% url 'ledger:recipes_list' %}">Recipe Book</a>
         </h1>
         {% if request.user.is_authenticated %}
             Welcome, {{ request.user }}
             <form method = "POST" action="{% url 'logout' %}">
                     {% csrf_token %}
-                    {{ form.as_p}}
                     <button type="submit">Logout</button>
                 </form>
         {% else %}
                 <a href="{% url 'login' %}">Login</a>
         {% endif %}
+        {% block body %}{% endblock %}
+        {% block scripts %}{% endblock %}
     </body>
 </html>

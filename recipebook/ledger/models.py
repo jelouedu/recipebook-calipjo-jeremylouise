@@ -33,6 +33,7 @@ class Recipe(models.Model):
         Profile,
         on_delete=models.CASCADE,
         related_name='recipe',
+        null=True,
     )
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -49,7 +50,7 @@ class RecipeIngredient(models.Model):
     ingredient = models.ForeignKey(
         Ingredient,
         on_delete=models.CASCADE,
-        related_name='recipe'
+        related_name='recipes'
         )
     recipe = models.ForeignKey(
         Recipe,
