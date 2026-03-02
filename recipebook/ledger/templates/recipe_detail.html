@@ -3,8 +3,9 @@
 {% block body %}
 <h1>Recipe Book</h1>
 <ul>
-    <h2>{{ recipes.name }}</h2>
-    {% for ingredient in recipes.ingredients %}
+    <h2>{{ recipe.name }}</h2>
+    <h3>by {{ recipe.author }}</h3>
+    {% for ingredient in recipe.ingredients %}
         <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
     {% endfor %}
     <a href = "/recipe/list">Return</a>
