@@ -1,6 +1,7 @@
 from django.db import models
 from django.urls import reverse
-
+from django.contrib.auth.models import User
+from django.core.validators import MinLengthValidator
 
 class Ingredient(models.Model):
     name = models.CharField(max_length=50)
@@ -9,7 +10,7 @@ class Ingredient(models.Model):
         return self.name
     
     def get_absolute_url(self):
-        return reverse('ledger:ingredient_detail', args=[str(self.id)])
+        return reverse('ledger:ingredient_detail', args=[str(self.pk)])
 
 
 class Recipe(models.Model):
@@ -19,7 +20,7 @@ class Recipe(models.Model):
         return self.name
     
     def get_absolute_url(self):
-        return reverse('ledger:recipe_detail', args=[str(self.id)])
+        return reverse('ledger:recipe_detail', args=[str(self.pk)])
 
     
 class RecipeIngredient(models.Model):
@@ -37,3 +38,16 @@ class RecipeIngredient(models.Model):
 
     def __str__(self):
         return "{} - {}".format(self.quantity,self.ingredient.name)
+    
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    short_bio = models.TextField(
+        validators=[
+            MinLengthValidator(255, "Your bio should have at least 255 characters.")
+        ]
+    )
+
+    def __str__(self):
+        return self.name
