@@ -4,10 +4,12 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import Recipe
 
+
 class RecipeListView(ListView):
     model = Recipe
     context_object_name = 'recipes'
     template_name = 'recipe_list.html'
+
 
 class RecipeDetailView(LoginRequiredMixin, DetailView):
     model = Recipe
