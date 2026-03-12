@@ -3,12 +3,12 @@
 
 
 {% block body %}
-<h1>Create New Recipe</h1>
-<ul>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form }}
-        <button type="submit">Submit</button>
-    </form>
-</ul>
+    <h1>Create New Recipe</h1>
+    <ul>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit">Submit</button>
+        </form>
+    </ul>
 {% endblock %}

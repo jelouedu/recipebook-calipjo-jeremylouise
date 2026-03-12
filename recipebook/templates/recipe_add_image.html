@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block body %}
+    <h1>Add Image</h1>
+    <ul>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit">Add</button>
+        </form>
+        <a href="{% url 'ledger:recipe_detail' pk=view.kwards.pk %}">Cancel</a>
+    </ul>
+{% endblock %}
