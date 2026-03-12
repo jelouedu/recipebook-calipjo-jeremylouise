@@ -9,7 +9,7 @@
     <h3>by {{ recipe.author }}</h3>
     <ul>
         {% for ingredient in recipe.ingredients.all %}
-            <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
+            <li>{{ ingredient.ingredient.name }}: {{ ingredient.quantity }}</li>
         {% endfor %}
     </ul>
     {% for image in recipe.images.all %}
