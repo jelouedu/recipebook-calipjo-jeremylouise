@@ -1,13 +1,25 @@
 {% extends 'base.html' %}
+{% load static %}
+
 
 {% block body %}
 <h1>Recipe Detail</h1>
 <ul>
     <h2>{{ recipe.name }}</h2>
     <h3>by {{ recipe.author }}</h3>
-    {% for ingredient in recipe.ingredients.all %}
-        <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
+    <ul>
+        {% for ingredient in recipe.ingredients.all %}
+            <li>{{ ingredient.name }}: {{ ingredient.quantity }}</li>
+        {% endfor %}
+    </ul>
+    {% for image in recipe.images.all %}
+        <img src="{{ image.images.url }}" alt="{{ images.description}}">
     {% endfor %}
+    <h3>
+        <a href="{% url 'ledger:recipe_add_image' pk=recipes.pk %}">Add Image</a>
+    </h3>
+    <h4>
     <a href = "/recipes/list">Return</a>
+    </h4>
 </ul>
 {% endblock %}
