@@ -13,11 +13,13 @@
         {% endfor %}
     </ul>
     {% for image in recipe.images.all %}
-        <img src="{{ image.image.url }}" alt="{{ image.description}}">
+        <img src="{{ image.image.url }}" alt="{{ image.description}}" width="300">
     {% endfor %}
-    <h3>
+    <p>
         <a href="{% url 'ledger:recipe_add_image' pk=recipe.pk %}">Add Image</a>
-    </h3>
+    </p>
+    <p>
     <a href = "/recipes/list">Return</a>
+    </p>
 </ul>
 {% endblock %}

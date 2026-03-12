@@ -47,4 +47,4 @@ class RecipeDetailView(LoginRequiredMixin, DetailView):
     template_name = 'recipe_detail.html'
     redirect_field_name = 'accounts/login'
 
-
+    
