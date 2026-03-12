@@ -62,3 +62,11 @@ class RecipeIngredient(models.Model):
         return "{} - {}".format(self.quantity,self.ingredient.name)
 
 
+class RecipeImage(models.Model):
+    image = models.ImageField(upload_to="images/")
+    description = models.TextField(max_length=255)
+    recipe = models.ForeignKey(
+        Recipe,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
