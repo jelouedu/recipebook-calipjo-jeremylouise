@@ -10,6 +10,6 @@
             {{ form }}
             <button type="submit">Add</button>
         </form>
-        <a href="{% url 'ledger:recipe_detail' pk=view.kwards.pk %}">Cancel and Go Back</a>
+        <a href="{% url 'ledger:recipe_detail' pk=view.kwargs.pk %}">Cancel and Go Back</a>
     </ul>
 {% endblock %}
